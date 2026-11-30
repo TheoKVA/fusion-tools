@@ -5,11 +5,12 @@
 			NameSet = true,
 			Inputs = {
 				PerformDepthMerge = Input { Value = 0, },
-				Width = Input { Value = 1920, },
-				Height = Input { Value = 1080, },
+				Width = Input { Value = 1, },
+				Height = Input { Value = 1, },
 				Center = Input { Expression = "Point(InputX/Width, 1-InputY/Height)", }
 			},
 			ViewInfo = OperatorInfo { Pos = { 167.104, 272.309 } },
+			Colors = { TileColor = { R = 0.776470588235294, G = 0.627450980392157, B = 0.466666666666667 }, },
 			UserControls = ordered() {
 				UseFrameFormatSettings = {
 					LINKS_Name = "Auto Resolution",
@@ -33,7 +34,7 @@
 					INPID_InputControl = "SliderControl",
 					LINKID_DataType = "Number",
 					INP_MaxScale = 2000,
-					INP_Default = 0,
+					INP_Default = 0.5,
 				},
 				InputY = {
 					INP_MinScale = -2000,
@@ -42,7 +43,7 @@
 					INPID_InputControl = "SliderControl",
 					LINKID_DataType = "Number",
 					INP_MaxScale = 2000,
-					INP_Default = 0,
+					INP_Default = 0.5,
 				},
 				Info_Param_2 = {
 					LINKID_DataType = "Number",

@@ -3,7 +3,6 @@
 		tText = TextPlus {
 			CtrlWZoom = false,
 			Inputs = {
-				GlobalOut = Input { Value = 199, },
 				Width = Input { Value = 1920, },
 				Height = Input { Value = 1080, },
 				UseFrameFormatSettings = Input { Value = 0, },
@@ -19,6 +18,8 @@
 				HorizontalJustificationNew = Input { Value = 3, },
 				VerticalTopCenterBottom = Input { Value = 1, },
 				HorizontalLeftCenterRight = Input { Value = -1, },
+				CharacterOffset = Input { Expression = "iif(LayoutType == 1, CharacterAdjustemnt + Point(LayoutWidth/2, -LayoutHeight/2), CharacterAdjustemnt)"},
+				LayoutWidth = Input { Expression = ": Width_px = 250        ; return Width_px/Width" }
 			},
 			ViewInfo = OperatorInfo { Pos = { 651.88, -192.706 } },
 			UserControls = ordered() {
@@ -40,7 +41,6 @@
 				HorizontallyJustified = { ICS_ControlPage = "Text" },
 				Direction = { ICS_ControlPage = "Text" },
 				LineDirection = { ICS_ControlPage = "Text" },
-				
 				title = {
 					LINKS_Name = "Output Size",
 					LINKID_DataType = "Number",
@@ -68,6 +68,14 @@
 					INP_External = false,
 					INP_Passive = true,
 					ICS_ControlPage = "Image",
+				},
+				CharacterAdjustemnt = {
+					LINKS_Name = "Character Adjustemnt",
+					LINKID_DataType = "Point",
+					INPID_InputControl = "OffsetControl",
+					INP_DefaultX = 0,
+					INP_DefaultY = 0,
+					ICS_ControlPage = "Transform",
 				},
 
 				Empty_1 = { LINKS_Name = "", LINKID_DataType = "Number", LBLC_DropDownButton = false, INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, ICS_ControlPage = "Text",},
@@ -141,7 +149,7 @@
 						if offset then
 							print("new Offset X = ", offset[1] or offset.X)
 							print("new Offset Y = ", offset[2] or offset.Y)
-    						tool:SetInput("CharacterOffset", offset)
+    						tool:SetInput("CharacterAdjustemnt", offset)
 						end
 					]=],
 					ICS_ControlPage = "Text",
