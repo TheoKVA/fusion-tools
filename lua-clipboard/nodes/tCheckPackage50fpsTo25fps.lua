@@ -39,18 +39,44 @@
 					SourceOp = "tTimeSpeed",
 					Source = "Output",
 				},
-				SourceEnd = Input {
-					Value = 60,
-					Expression = "iif( AnimIN == 0, iif( CTRL_OUT.AnimOUT == 0, LastFrame, StretchEnd), LastFrame)",
-				},
-				SourceStart = Input { Expression = "iif( AnimIN == 0, iif( CTRL_OUT.AnimIN == 0, 0, StretchStart), 0)", },
-				LastFrame = Input { Value = 60, },
-				StretchStart = Input { Value = 45, },
-				StretchEnd = Input { Value = 50, }
+				SourceEnd = Input { Expression = ": if CTRL_OUT and CTRL_OUT.AnimOUT ~= nil then\n    return StretchEnd\nend\nreturn LastFrame", },
+				SourceStart = Input { Expression = ": if CTRL_OUT and CTRL_OUT.AnimIN ~= nil then\n    return StretchStart\nend\nreturn 0", }
 			},
 			ViewInfo = OperatorInfo { Pos = { 139.376, 252.295 } },
-			Colors = { TileColor = { R = 0.474509803921569, G = 0.658823529411765, B = 0.815686274509804 }, },
-			UserControls = ordered() { OldControlNest = { LBLC_DropDownButton = true, INPID_InputControl = "LabelControl", LBLC_NumInputs = 4, INP_External = false, ICS_ControlPage = "Keyframes", INP_Passive = true, LBLC_NestLevel = 1, LBLCID_HideUpToID = "Direction", LINKS_Name = "Old Control", }, Invert = { ICS_ControlPage = "Keyframes", }, StretchEdges = { ICS_ControlPage = "Keyframes", }, SourceEnd = { ICS_ControlPage = "Keyframes", }, SourceStart = { ICS_ControlPage = "Keyframes", }, Info_Param_1 = { ICS_ControlPage = "Keyframes", LBLC_DropDownButton = false, LINKID_DataType = "Number", INP_External = false, INP_Passive = true, INPID_InputControl = "LabelControl", LINKS_Name = " ", }, LastFrame = { INP_Default = 200, INP_Integer = true, ICS_ControlPage = "Keyframes", LINKID_DataType = "Number", INP_MinScale = 0, INPID_InputControl = "SliderControl", INP_MaxScale = 200, LINKS_Name = "Last Frame", }, StretchStart = { ICS_ControlPage = "Keyframes", INP_Integer = true, }, StretchEnd = { ICS_ControlPage = "Keyframes", INP_Integer = true, }, Info_Param_2 = { ICS_ControlPage = "Keyframes", LBLC_DropDownButton = false, LINKID_DataType = "Number", INP_External = false, INP_Passive = true, INPID_InputControl = "LabelControl", LINKS_Name = " ", }, AnimIN = { { MBTNC_AddButton = "AVEC" }, { MBTNC_AddButton = "SANS" }, INP_Integer = true, INPID_InputControl = "MultiButtonControl", MBTNC_ShowBasicButton = true, INP_SplineType = "Default", INP_Default = 0, ICS_ControlPage = "Keyframes", INP_External = false, LINKID_DataType = "Number", MBTNC_ShowName = false, MBTNC_StretchToFit = false, MBTNC_ShowToolTip = false, LINKS_Name = "With AnimIN ?", }, AnimOUT = { { MBTNC_AddButton = "AVEC" }, { MBTNC_AddButton = "SANS" }, INP_Integer = true, INPID_InputControl = "MultiButtonControl", MBTNC_ShowBasicButton = true, INP_SplineType = "Default", INP_Default = 0, ICS_ControlPage = "Keyframes", INP_External = false, LINKID_DataType = "Number", MBTNC_ShowName = false, MBTNC_StretchToFit = false, MBTNC_ShowToolTip = false, LINKS_Name = "With AnimOUT ?", } }
+			UserControls = ordered() {
+				OldControlNest = { LBLC_DropDownButton = true, INPID_InputControl = "LabelControl", LBLC_NumInputs = 4, INP_External = false, INP_Passive = true, ICS_ControlPage = "Keyframes", LBLC_NestLevel = 1, LBLCID_HideUpToID = "Direction", LINKS_Name = "Old Control", },
+				Invert = { ICS_ControlPage = "Keyframes", },
+				StretchEdges = { ICS_ControlPage = "Keyframes", },
+				SourceEnd = { ICS_ControlPage = "Keyframes", },
+				SourceStart = { ICS_ControlPage = "Keyframes", },
+				Info_Param_1 = {
+					ICS_ControlPage = "Keyframes",
+					LBLC_DropDownButton = false,
+					LINKID_DataType = "Number",
+					INP_External = false,
+					INP_Passive = true,
+					INPID_InputControl = "LabelControl",
+					LINKS_Name = " ",
+				},
+				LastFrame = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+					INPID_InputControl = "SliderControl",
+					LINKID_DataType = "Number",
+					INP_MinScale = 0,
+					INP_Default = 200,
+					INP_MaxScale = 200,
+					LINKS_Name = "Last Frame",
+				},
+				StretchStart = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+				},
+				StretchEnd = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+				},
+			}
 		},
 		tKeyframeStretcher_50 = KeyStretcher {
 			Inputs = {
@@ -58,21 +84,44 @@
 					SourceOp = "PipeRouter",
 					Source = "Output",
 				},
-				SourceEnd = Input {
-					Value = 150,
-					Expression = "iif( AnimIN == 0, iif( CTRL_OUT.AnimOUT == 0, LastFrame, StretchEnd), LastFrame)",
-				},
-				SourceStart = Input {
-					Value = 80,
-					Expression = "iif( AnimIN == 0, iif( CTRL_OUT.AnimIN == 0, 0, StretchStart), 0)",
-				},
-				LastFrame = Input { Value = 120, },
-				StretchStart = Input { Value = 89, },
-				StretchEnd = Input { Value = 100, }
+				SourceEnd = Input { Expression = ": if CTRL_OUT and CTRL_OUT.AnimOUT ~= nil then\n    return StretchEnd\nend\nreturn LastFrame", },
+				SourceStart = Input { Expression = ": if CTRL_OUT and CTRL_OUT.AnimIN ~= nil then\n    return StretchStart\nend\nreturn 0", }
 			},
 			ViewInfo = OperatorInfo { Pos = { 139.386, 214.189 } },
-			Colors = { TileColor = { R = 0.474509803921569, G = 0.658823529411765, B = 0.815686274509804 }, },
-			UserControls = ordered() { OldControlNest = { LBLC_DropDownButton = true, INPID_InputControl = "LabelControl", LBLC_NumInputs = 4, INP_External = false, ICS_ControlPage = "Keyframes", LBLCID_HideUpToID = "Direction", INP_Passive = true, LBLC_NestLevel = 1, LINKS_Name = "Old Control", }, Invert = { ICS_ControlPage = "Keyframes", }, StretchEdges = { ICS_ControlPage = "Keyframes", }, SourceEnd = { ICS_ControlPage = "Keyframes", }, SourceStart = { ICS_ControlPage = "Keyframes", }, Info_Param_1 = { LINKID_DataType = "Number", LBLC_DropDownButton = false, ICS_ControlPage = "Keyframes", INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, LINKS_Name = " ", }, LastFrame = { LINKS_Name = "Last Frame", INP_Integer = true, LINKID_DataType = "Number", ICS_ControlPage = "Keyframes", INPID_InputControl = "SliderControl", INP_MinScale = 0, INP_MaxScale = 200, INP_Default = 200, }, StretchStart = { INP_Integer = true, ICS_ControlPage = "Keyframes", }, StretchEnd = { INP_Integer = true, ICS_ControlPage = "Keyframes", }, Info_Param_2 = { LINKID_DataType = "Number", LBLC_DropDownButton = false, ICS_ControlPage = "Keyframes", INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, LINKS_Name = " ", }, AnimIN = { { MBTNC_AddButton = "AVEC" }, { MBTNC_AddButton = "SANS" }, INP_Integer = true, INPID_InputControl = "MultiButtonControl", MBTNC_ShowBasicButton = true, INP_SplineType = "Default", INP_Default = 0, ICS_ControlPage = "Keyframes", INP_External = false, LINKID_DataType = "Number", MBTNC_ShowName = false, MBTNC_StretchToFit = false, MBTNC_ShowToolTip = false, LINKS_Name = "With AnimIN ?", }, AnimOUT = { { MBTNC_AddButton = "AVEC" }, { MBTNC_AddButton = "SANS" }, INP_Integer = true, INPID_InputControl = "MultiButtonControl", MBTNC_ShowBasicButton = true, INP_SplineType = "Default", INP_Default = 0, ICS_ControlPage = "Keyframes", INP_External = false, LINKID_DataType = "Number", MBTNC_ShowName = false, MBTNC_StretchToFit = false, MBTNC_ShowToolTip = false, LINKS_Name = "With AnimOUT ?", } }
+			UserControls = ordered() {
+				OldControlNest = { LBLC_DropDownButton = true, INPID_InputControl = "LabelControl", LBLC_NumInputs = 4, INP_External = false, INP_Passive = true, ICS_ControlPage = "Keyframes", LBLC_NestLevel = 1, LBLCID_HideUpToID = "Direction", LINKS_Name = "Old Control", },
+				Invert = { ICS_ControlPage = "Keyframes", },
+				StretchEdges = { ICS_ControlPage = "Keyframes", },
+				SourceEnd = { ICS_ControlPage = "Keyframes", },
+				SourceStart = { ICS_ControlPage = "Keyframes", },
+				Info_Param_1 = {
+					ICS_ControlPage = "Keyframes",
+					LBLC_DropDownButton = false,
+					LINKID_DataType = "Number",
+					INP_External = false,
+					INP_Passive = true,
+					INPID_InputControl = "LabelControl",
+					LINKS_Name = " ",
+				},
+				LastFrame = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+					INPID_InputControl = "SliderControl",
+					LINKID_DataType = "Number",
+					INP_MinScale = 0,
+					INP_Default = 200,
+					INP_MaxScale = 200,
+					LINKS_Name = "Last Frame",
+				},
+				StretchStart = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+				},
+				StretchEnd = {
+					ICS_ControlPage = "Keyframes",
+					INP_Integer = true,
+				}
+			}
 		},
 		tCheckDuration_50 = Switch {
 			NameSet = true,
