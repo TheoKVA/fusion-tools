@@ -5,8 +5,6 @@
 			Inputs = {
 				GlobalOut = Input { Value = 124, },
 				ImageNest = Input { Value = 0, },
-				Width = Input { Value = 1920, },
-				Height = Input { Value = 1080, },
 				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
 				-- ACTUAL DoD
 				LeftDoD = Input { Expression = "(self.EffectMask.DataWindow[1]+1)/self.Width", },
