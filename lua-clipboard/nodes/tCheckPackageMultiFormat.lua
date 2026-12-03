@@ -1017,8 +1017,8 @@
 				NumberOfInputs = Input { Value = 8, },
 				Source = Input { Expression = ": --[[ Automatic ]] ; return iif(w==1080 and h==1920,1, iif(w==1080 and h==1440,2, iif(w==1080 and h==1350,3, iif(w==1080 and h==1080,4, iif(w==1440 and h==1080,5, iif(w==1920 and h==1080,6, iif(w==3840 and h==2160,7, 0)))))))", },
 				StartRenderScripts = Input { Value = 1, },
-				w = Input { Expression = ": --[[ Automatic ]] ; return tCheckFormatText.Width", },
-				h = Input { Expression = ": --[[ Automatic ]] ; return tCheckFormatText.Height", },
+				w = Input { Expression = ": --[[ Automatic ]] ; return comp:GetPrefs(\"Comp.FrameFormat.Width\")", },
+				h = Input { Expression = ": --[[ Automatic ]] ; return comp:GetPrefs(\"Comp.FrameFormat.Height\")", },
 				Name0 = Input { Value = "Unknown", },
 				Input0 = Input {
 					SourceOp = "tCheckFormatText",

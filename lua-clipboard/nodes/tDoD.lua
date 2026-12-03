@@ -7,7 +7,6 @@
 				ImageNest = Input { Value = 0, },
 				Width = Input { Value = 1920, },
 				Height = Input { Value = 1080, },
-				UseFrameFormatSettings = Input { Value = 1, },
 				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
 				-- ACTUAL DoD
 				LeftDoD = Input { Expression = "(self.EffectMask.DataWindow[1]+1)/self.Width", },
@@ -26,18 +25,42 @@
 				BLabs = Input { Expression = "Point( LeftDoD, BottomDoD )", },
 				WidthAbs = Input { Expression = "TRabs.X - TLabs.X",},
 				HeightAbs = Input { Expression = "TLabs.Y - BLabs.Y",},
+				-- UseFrameFormatSettings = Input { Value = 1, },
+				CanvasSizeInputs = Input { Expression = "iif(CanvasSizeReference == 1,1,0)", },
+				Width = Input { Expression = 'iif(CanvasSizeReference == 0, EffectMask.Width, InputWidth)' },
+				Height = Input { Expression = 'iif(CanvasSizeReference == 0, EffectMask.Height, InputHeight)' },
 			},
 			ViewInfo = OperatorInfo { Pos = { 957.192, -133.993 } },
 			Colors = { TileColor = { R = 0.474509803921569, G = 0.658823529411765, B = 0.815686274509804 }, },
 			UserControls = ordered() {
-				-- EMPTY			
+				-- ===========
+				-- == EMPTY ==
+				-- ===========
+				OldControlNest = { LINKS_Name = "Old Control", INPID_InputControl = "LabelControl", LBLC_DropDownButton = true, LBLC_NumInputs = 9, LBLC_NestLevel = 1, LBLCID_HideUpToID = "Direction", ICS_ControlPage = "Common", INP_External = false, INP_Passive = true, },		
 				BackgroundNest = { ICS_ControlPage = "Common" },
 				Type = { ICS_ControlPage = "Common" },
 				TopLeftRed = { ICS_ControlPage = "Common" },
 				TopLeftGreen = { ICS_ControlPage = "Common" },
 				TopLeftBlue = { ICS_ControlPage = "Common" },
 				TopLeftAlpha = { ICS_ControlPage = "Common" },
+				UseFrameFormatSettings = { 
+					LINKS_Name = " ", -- Dont tick this box. It will try to overwrite Width and Height, will fail and crash davinci.
+					ICS_ControlPage = "Common"
+				},
+				Width = { ICS_ControlPage = "Common" },
+				Height = { ICS_ControlPage = "Common" },
+				InfoSize = {
+					LINKS_Name = "/!\\ IMAGE SIZE is set in COLOR TAB /!\\",
+					LINKID_DataType = "Number",
+					LBLC_DropDownButton = false,
+					INPID_InputControl = "LabelControl",
+					INP_External = false,
+					INP_Passive = true,
+					ICS_ControlPage = "Image",
+				},
 
+				-- ============
+				--  DATA
 				LeftDoD = {
 					LINKS_Name = "LeftDoD",
 					LINKID_DataType = "Number",
@@ -97,6 +120,65 @@
 					INP_External = false,
 					-- IC_Visible = false,
 					ICS_ControlPage = "Data",
+				},
+
+				-- ============
+				--  PARAMETERS
+				CanvasSizeReference = {
+					LINKS_Name = "Canvas Size",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "MultiButtonControl",
+					INP_Default = 0,
+					INP_Integer = true,
+					INP_SplineType = "Default",
+					{ MBTNC_AddButton = "From Input" },
+					{ MBTNC_AddButton = "Custom" },
+					MBTNC_ShowBasicButton = true,
+					MBTNC_ShowToolTip = false,
+					MBTNC_ShowName = false,
+					MBTNC_StretchToFit = false,
+					INP_External = false,
+					ICS_ControlPage = "Color",
+				},
+				CanvasSizeInputs = {
+					LINKS_Name = "CanvasSizeInputs",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "LabelControl",
+					LBLC_DropDownButton = true,
+					LBLC_NumInputs = 2, -- NUMBER OF ELEMENT IN GROUP
+					LBLC_NestLevel = 1,
+					INP_Passive = false,
+					IC_Visible = false,
+					ICS_ControlPage = "Color",
+				},
+				InputWidth = {
+				 	LINKS_Name = "Width",
+				 	LINKID_DataType = "Number",
+				 	INPID_InputControl = "SliderControl",
+					INP_Default = 1080,
+					INP_Integer = true,
+				 	INP_MinScale = 1,
+				 	INP_MaxScale = 1920,
+				 	ICS_ControlPage = "Color",
+				},
+				InputHeight = {
+					LINKS_Name = "Height",
+				 	LINKID_DataType = "Number",
+				 	INPID_InputControl = "SliderControl",
+					INP_Default = 1080,
+					INP_Integer = true,
+				 	INP_MinScale = 1,
+				 	INP_MaxScale = 1920,
+				 	ICS_ControlPage = "Color",
+				},
+				Info_Param_2 = {
+					LINKS_Name = " ",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "LabelControl",
+					LBLC_DropDownButton = false,
+					INP_Passive = true,
+					INP_External = false,
+					ICS_ControlPage = "Color",
 				},
 
 				Info_1 = {
@@ -172,15 +254,8 @@
 					INP_External = false,
 					ICS_ControlPage = "Color",
 				},
-				InfoEmpty = {
-					LINKS_Name = "",
-					LINKID_DataType = "Number",
-					LBLC_DropDownButton = false,
-					INPID_InputControl = "LabelControl",
-					INP_External = false,
-					INP_Passive = true,
-					ICS_ControlPage = "Color",
-				},
+
+
 				Info_2 = {
 					LINKS_Name = "DaVinci Coordinates ([0,0] is bottom left)",
 					LINKID_DataType = "Number",
@@ -188,7 +263,7 @@
 					INPID_InputControl = "LabelControl",
 					INP_Passive = true,
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				TLabs = {
 					LINKS_Name = "↖  Top Left (abs)",
@@ -197,7 +272,7 @@
 					LINKID_DataType = "Point",
 					INPID_InputControl = "OffsetControl",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				TRabs = {
 					LINKS_Name = "↗  Top Right (abs)",
@@ -206,7 +281,7 @@
 					LINKID_DataType = "Point",
 					INPID_InputControl = "OffsetControl",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				BRabs = {
 					LINKS_Name = "↘  Bottom Right (abs)",
@@ -215,7 +290,7 @@
 					LINKID_DataType = "Point",
 					INPID_InputControl = "OffsetControl",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				BLabs = {
 					LINKS_Name = "↙  Bottom Left (abs)",
@@ -224,7 +299,7 @@
 					LINKID_DataType = "Point",
 					INPID_InputControl = "OffsetControl",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				WidthAbs = {
 					LINKS_Name = "↔  Width (abs)",
@@ -238,7 +313,7 @@
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				HeightAbs = {
 					LINKS_Name = "↕  Height (abs)",
@@ -252,7 +327,7 @@
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 
 				-- =====================
@@ -264,7 +339,7 @@
 					INPID_InputControl = "LabelControl",
 					INP_External = false,
 					INP_Passive = true,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				Author = {
 					LINKS_Name = "Author: Theo Francart",
@@ -273,7 +348,7 @@
 					INPID_InputControl = "LabelControl",
 					INP_Passive = true,
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 				Copyright = {
 					LINKS_Name = "@RTS - Radio Television Suisse",
@@ -282,7 +357,7 @@
 					INPID_InputControl = "LabelControl",
 					INP_Passive = true,
 					INP_External = false,
-					ICS_ControlPage = "Color",
+					ICS_ControlPage = "Out_ABS",
 				},
 			}
 		}
