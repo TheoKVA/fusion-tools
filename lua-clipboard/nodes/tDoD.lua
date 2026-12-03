@@ -3,7 +3,6 @@
 		tDoD = Background {
 			CtrlWZoom = false,
 			Inputs = {
-				GlobalOut = Input { Value = 124, },
 				ImageNest = Input { Value = 0, },
 				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
 				-- ACTUAL DoD
