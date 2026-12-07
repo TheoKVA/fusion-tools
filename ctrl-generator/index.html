@@ -264,6 +264,7 @@
             <button class="add-menu-element" onclick="addElement('sliderInput')">Slider INPUT</button>
             <button class="add-menu-element" onclick="addElement('multiButtonInput')">Multi-button INPUT</button>
             <button class="add-menu-element" onclick="addElement('textLabel')">LABEL</button>
+            <button class="add-menu-element" onclick="addElement('AnimInAnimOut')">Anim IN + Anim OUT</button>
         </div>
     </div>
 
@@ -817,6 +818,35 @@
             }
         };
 
+        const AnimInAnimOut = {
+            textLabel1: {
+                type: "textLabel",
+                text: "INPUT",
+                internalLabel: "label048",
+            },
+            textLabel2: {
+                type: "textLabel",
+                text: "OPTIONS",
+                internalLabel: "label432",
+            },
+            multiButtonInput1: {
+                type: "multiButtonInput",
+                label: "Anim IN",
+                internalLabel: "AnimIN",
+                internalLabelSet: false,
+                options: ["ON", "OFF"],
+                defaultValue: 0
+            },
+            multiButtonInput2: {
+                type: "multiButtonInput",
+                label: "Anim IN",
+                internalLabel: "AnimOUT",
+                internalLabelSet: false,
+                options: ["ON", "OFF"],
+                defaultValue: 0
+            }
+        }
+
 
         /* ==========================================================================
         STATE
@@ -881,46 +911,69 @@
 
         function addElement(type) {
 
-            if (addScope.length === 0 || !elementTemplates[type]) {
-                return;
+            // if (addScope.length === 0 || !elementTemplates[type]) {
+            //     return;
+            // }
+
+            // Special case = AnimInAnimOut
+            // We add all the element from AnimInAnimOut in order with unique ids
+            if(type == "AnimInAnimOut") {
+                for (const key in AnimInAnimOut) {
+                    const element = AnimInAnimOut[key];
+
+                    const id = crypto.randomUUID();
+                    element.id = id;
+
+                    // Store the definition.
+                    db.elements[id] = element;
+                    
+                    // Store its position in the relevant node(s).
+                    db.nodes["CTRL"].elements.push(id);
+                    if(element.type != "textLabel") {
+                        db.nodes["CTRL_OUT"].elements.push(id);
+                    }
+                }
             }
 
-            // Clone the default configuration.
-            const element = structuredClone(elementTemplates[type]);
+            else {
+                // Clone the default configuration.
+                const element = structuredClone(elementTemplates[type]);
 
-            const id = crypto.randomUUID();
-            element.id = id;
+                const id = crypto.randomUUID();
+                element.id = id;
 
-            switch(type) {
-                case 'textInput':
-                    element.internalLabel = `InputText${element.id.replaceAll("-", "").slice(0, 3)}`;
-                    break
-                case 'sliderInput':
-                    element.internalLabel = `InputSlider${element.id.replaceAll("-", "").slice(0, 3)}`;
-                    break
-                case 'multiButtonInput':
-                    element.internalLabel = `InputButton${element.id.replaceAll("-", "").slice(0, 3)}`;
-                    break
-                case 'textLabel':
-                    element.internalLabel = `Label${element.id.replaceAll("-", "").slice(0, 3)}`;
-                    break
-                default: 
-                    element.internalLabel = `Input${element.id.replaceAll("-", "").slice(0, 3)}`;
-                    break
+                switch(type) {
+                    case 'textInput':
+                        element.internalLabel = `InputText${element.id.replaceAll("-", "").slice(0, 3)}`;
+                        break
+                    case 'sliderInput':
+                        element.internalLabel = `InputSlider${element.id.replaceAll("-", "").slice(0, 3)}`;
+                        break
+                    case 'multiButtonInput':
+                        element.internalLabel = `InputButton${element.id.replaceAll("-", "").slice(0, 3)}`;
+                        break
+                    case 'textLabel':
+                        element.internalLabel = `Label${element.id.replaceAll("-", "").slice(0, 3)}`;
+                        break
+                    default: 
+                        element.internalLabel = `Input${element.id.replaceAll("-", "").slice(0, 3)}`;
+                        break
+                }
+
+                // Store the definition.
+                db.elements[id] = element;
+
+                // Store its position in the relevant node(s).
+                addScope.forEach(scope => {
+                    db.nodes[scope].elements.push(id);
+                });
+
+                console.log("Element added:", element);
+
             }
-
-            // Store the definition.
-            db.elements[id] = element;
-
-            // Store its position in the relevant node(s).
-            addScope.forEach(scope => {
-                db.nodes[scope].elements.push(id);
-            });
 
             closeAddMenu();
             renderApp();
-
-            console.log("Element added:", element);
         }
 
 
