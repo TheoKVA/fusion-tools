@@ -778,7 +778,7 @@
                 );
 
                 if(shouldCopy){
-                    await navigator.clipboard.writeText(rootFolder.replaceAll('\\', '/'));
+                    await navigator.clipboard.writeText(rootFolder.replaceAll('\\\\', '/'));
                     log("Path copied to clipboard.");
                 }
 
