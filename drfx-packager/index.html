@@ -778,7 +778,12 @@
                 );
 
                 if(shouldCopy){
-                    await navigator.clipboard.writeText(rootFolder.replaceAll('\\\\', '/'));
+                    let rootFolderClean = rootFolder.replaceAll('\\\\', '\\');
+                    // Make sure rootFolderClean does not end with a backslash
+                    if (rootFolderClean.endsWith('\\')) {
+                        rootFolderClean = rootFolderClean.slice(0, -1);
+                    }
+                    await navigator.clipboard.writeText(rootFolderClean);
                     log("Path copied to clipboard.");
                 }
 
