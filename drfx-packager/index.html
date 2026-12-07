@@ -767,10 +767,19 @@
                     return;
                 }
 
-                alert(
+                // alert(
+                //     "Most common root: " + rootFolder +
+                //     "\n\nPlease select this folder and grant access to it."
+                // );
+
+                const shouldCopy = confirm(
                     "Most common root: " + rootFolder +
-                    "\n\nPlease select this folder and grant access to it."
+                    "\n\nPress OK to copy the path to the clipboard."
                 );
+
+                if(shouldCopy){
+                    await navigator.clipboard.writeText(rootFolder);
+                }
 
                 log("Waiting for access...")
 
@@ -842,66 +851,6 @@
             //
             // Clean the Outputs
             // ----------------------------
-/*
-            const mediaOutRegex = /(\w+)\s*=\s*MediaOut\s*\{/g;
-            const mediaOutMatches = [...macroSettingFile.matchAll(mediaOutRegex)];
-
-            if (mediaOutMatches.length === 1) {
-                log("A MediaOut node is here. Changing the output.");
-
-                // Using the braces to find the end of the node to remove.
-                const mediaOutName = mediaOutMatches[0][1];
-                const openBrace = macroSettingFile.indexOf("{", mediaOutMatches[0].index);
-
-                let depth = 0;
-                let closeBrace = -1;
-
-                for (let i = openBrace; i < macroSettingFile.length; i++) {
-                    if (macroSettingFile[i] === "{") depth++;
-                    if (macroSettingFile[i] === "}") depth--;
-
-                    if (depth === 0) {
-                        closeBrace = i;
-                        break;
-                    }
-                }
-
-                if (closeBrace !== -1) {
-                    // Capture the complete MediaOut node
-                    let end = closeBrace + 1;
-
-                    // Include the trailing comma and newline
-                    while (end < macroSettingFile.length && /[ \t]/.test(macroSettingFile[end])) end++;
-                    if (macroSettingFile[end] === ",") end++;
-                    if (macroSettingFile[end] === "\r") end++;
-                    if (macroSettingFile[end] === "\n") end++;
-
-                    const mediaOutContent = macroSettingFile.slice(openBrace, closeBrace + 1);
-                    const sourceOpMatch = mediaOutContent.match(/SourceOp\s*=\s*"([^"]+)"/);
-
-                    if (sourceOpMatch) {
-                        const sourceOp = sourceOpMatch[1];
-
-                        macroSettingFile =
-                            macroSettingFile.slice(0, mediaOutMatches[0].index) +
-                            macroSettingFile.slice(end);
-
-                        macroSettingFile = macroSettingFile.replace(
-                            /(MainOutput1\s*=\s*InstanceOutput\s*\{[\s\S]*?SourceOp\s*=\s*")[^"]+(")/,
-                            `$1${sourceOp}$2`
-                        );
-                    }
-                }
-            }
-            else if (mediaOutMatches.length > 1) {
-                log("⚠️ Multiple MediaOut are present. This might induce problems. Clean the .settings file.");
-                return;
-            }
-*/
-
-            //
-            // Clean the Outputs
-            // ----------------------------
 
             const mediaOutRegex = /(\w+)\s*=\s*MediaOut\s*\{/g;
             const mediaOutMatches = [...macroSettingFile.matchAll(mediaOutRegex)];
@@ -944,9 +893,7 @@
             );
 
             // Extract the output entries.
-            const outputEntryRegex =
-                /(\w+)\s*=\s*InstanceOutput\s*\{/g;
-
+            const outputEntryRegex = /(\w+)\s*=\s*InstanceOutput\s*\{/g;
             const outputEntries = [...outputsContent.matchAll(outputEntryRegex)];
 
             if (outputEntries.length === 0) {
