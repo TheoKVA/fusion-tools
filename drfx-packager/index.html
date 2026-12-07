@@ -778,7 +778,13 @@
                 );
 
                 if(shouldCopy){
-                    await navigator.clipboard.writeText(rootFolder);
+                    await navigator.clipboard.writeText(rootFolder.replaceAll('\\', '/'));
+                }
+
+                // abort if the user hit cancel
+                else {
+                    log("Aborted by user.");
+                    return;
                 }
 
                 log("Waiting for access...")
