@@ -12,9 +12,8 @@
 					Expression = "BlurPx / CompWidth",
                 },
 				CanvasSizeInputs = Input { Expression = "iif(CanvasSizeReference == 1,1,0)", }, -- Show hide
-                CompWidth = Input { Expression = "iif(CanvasSizeReference == 1, CanvasWidth, comp:GetPrefs(\"Comp.FrameFormat.Width\"))", },
-                CompHeight = Input { Expression = "iif(CanvasSizeReference == 1, CanvasHeight, comp:GetPrefs(\"Comp.FrameFormat.Height\"))", },
-
+				CompWidth = Input { Expression = 'iif(CanvasSizeReference == 0, self.Input.Width, CanvasWidth)' },
+				CompHeight = Input { Expression = 'iif(CanvasSizeReference == 0, self.Input.Height, CanvasHeight)' },
 			},
 			ViewInfo = OperatorInfo { Pos = { 280.296, -129.183 } },
 			UserControls = ordered() {
@@ -38,7 +37,7 @@
 					INP_Default = 0,
 					INP_Integer = true,
 					INP_SplineType = "Default",
-					{ MBTNC_AddButton = "Auto" },
+					{ MBTNC_AddButton = "From Input" },
 					{ MBTNC_AddButton = "Custom" },
 					MBTNC_ShowBasicButton = true,
 					MBTNC_ShowToolTip = false,
@@ -68,7 +67,6 @@
 					INP_MaxScale = 4096,
 					INP_MinAllowed = 1,
 					INP_MaxAllowed = 32767,
-					INP_External = false,
 				 	ICS_ControlPage = "Controls",
 				},
 				CanvasHeight = {
@@ -81,7 +79,6 @@
 					INP_MaxScale = 4096,
 					INP_MinAllowed = 1,
 					INP_MaxAllowed = 32767,
-					INP_External = false,
 				 	ICS_ControlPage = "Controls",
 				},
 				CompWidth = {
@@ -91,7 +88,6 @@
 					INP_Default = 1920,
 				 	INP_MinScale = 0,
 				 	INP_MaxScale = 2000,
-					INP_External = false,
 					IC_Visible = false,
 				 	ICS_ControlPage = "Controls",
 				},
@@ -102,13 +98,21 @@
 					INP_Default = 1080,
 				 	INP_MinScale = 0,
 				 	INP_MaxScale = 2000,
-					INP_External = false,
 					IC_Visible = false,
 				 	ICS_ControlPage = "Controls",
 				},
 
                 -- Input
                 -- =====================
+				Empty1 = {
+					LINKS_Name = " ",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "LabelControl",
+					LBLC_DropDownButton = false,
+					INP_External = false,
+					INP_Passive = true,
+					ICS_ControlPage = "Controls",
+				},
 				OffsetX = {
 					LINKS_Name = "Offset X (px)",
 					LINKID_DataType = "Number",
