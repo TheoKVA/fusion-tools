@@ -779,6 +779,7 @@
 
                 if(shouldCopy){
                     await navigator.clipboard.writeText(rootFolder.replaceAll('\\', '/'));
+                    log("Path copied to clipboard.");
                 }
 
                 // abort if the user hit cancel
@@ -810,6 +811,12 @@
                     log('Error');
                     log(err);
                     console.error(err);
+                }
+
+                // Abort if the user cancels the directory picker.
+                if (!rootHandle) {
+                    log("⚠️ No folder selected. Aborting.");
+                    return;
                 }
 
 
