@@ -25,7 +25,7 @@
 				refWidth = Input { Expression = "tTextCalculator.Width", },
 			},
 			ViewInfo = GroupInfo {
-				Pos = { 165, 50 },
+				Pos = { 0, 50 },
 				Flags = {
 					AllowPan = false,
 					GridSnap = true,
@@ -85,7 +85,7 @@
 						HorizontalLeftCenterRight = Input { Value = -1, },
 						HorizontalJustificationNew = Input { Value = 3, }
 					},
-					ViewInfo = OperatorInfo { Pos = { 165, 148.5 } },
+					ViewInfo = OperatorInfo { Pos = { 0, 148.5 } },
 				},
                 RefSize1StyledText1 = BezierSpline {
                     SplineColor = { Red = 237, Green = 142, Blue = 243 },
@@ -252,6 +252,14 @@
                 Font = Input { Value = "RTS Neue", },
 				Style = Input { Value = "Regular", },
 
+				-- ALIGNEMNT
+				VerticalTopCenterBottom = Input { 
+					Expression = "iif(AnchorPointAjustmentVerticalInput == 2, -1, iif(AnchorPointAjustmentVerticalInput == 1, 0, 1))",
+				},
+				HorizontalLeftCenterRight = Input { 
+					Expression = "iif(AnchorPointAjustmentLateralInput == 0, -1, iif(AnchorPointAjustmentLateralInput == 1, 0, 1))",
+				},
+
 				-- OUTPUT VALUES
 				Size = Input {  -- (Font Size)
 					Expression = "SizePx * data_tTextCalculator:GetValue(\"fontPxSizeAbs\",1) / 1000",
@@ -266,12 +274,12 @@
 				},
                 CharacterOffset = Input { 
                     -- Value = { 0, 0 },
-                    Expression = "Point(iif(AnchorPointAjustmentHorizontalInput == 1, -(data_tTextCalculator:GetValue(\"anchorPointLAbs\",0))*Size, 0), iif(AnchorPointAjustmentVerticalInput == 1, data_tTextCalculator:GetValue(\"anchorPointVerticalAbs\",0)*Size, 0))",
+                    Expression = "Point(iif(AnchorPointAjustmentHorizontalInput == 1, -(data_tTextCalculator:GetValue(\"anchorPointLAbs\",0))*Size, 0), iif(AnchorPointAjustmentVerticalInput == 2, data_tTextCalculator:GetValue(\"anchorPointVerticalAbs\", 0)*Size, iif(AnchorPointAjustmentVerticalInput == 1, data_tTextCalculator:GetValue(\"anchorPointVerticalAbs\", 0)*Size/4, 0)))",
                 },
 
 			},
 			Colors = { TileColor = { R = 0.474509803921569, G = 0.658823529411765, B = 0.815686274509804 }, },
-			ViewInfo = OperatorInfo { Pos = { 165, 82 } },
+			ViewInfo = OperatorInfo { Pos = { 0, 82 } },
 			UserControls = ordered() {
                 -- ====================
 				-- == TEXT DATA NEST ==
@@ -378,18 +386,40 @@
 					ICS_ControlPage = "Text"
 				},
 				AnchorPointAjustmentVerticalInput = {
-					LINKS_Name = "Anchor Point",
+					LINKS_Name = "Vertical Position",
 					LINKID_DataType = "Number",
 					INPID_InputControl = "MultiButtonControl",
-					INP_Default = 1,
+					INP_Default = 0,
 					INP_Integer = true,
 					INP_MinScale = 0,
 					INP_MaxScale = 100,
 					INP_MinAllowed = -1000000,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
-					{ MBTNC_AddButton = "Bottom" },
-					{ MBTNC_AddButton = "Top" },
+					{ MBTNC_AddButton = "BOTTOM" },
+					{ MBTNC_AddButton = "CENTER" },
+					{ MBTNC_AddButton = "TOP" },
+					MBTNC_ShowBasicButton = true,
+					MBTNC_ShowToolTip = false,
+					MBTNC_ShowName = false,
+					MBTNC_StretchToFit = false,
+					INP_External = false,
+					ICS_ControlPage = "Text"
+				},
+				AnchorPointAjustmentLateralInput = {
+					LINKS_Name = "Horizontal Position",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "MultiButtonControl",
+					INP_Default = 0,
+					INP_Integer = true,
+					INP_MinScale = 0,
+					INP_MaxScale = 100,
+					INP_MinAllowed = -1000000,
+					INP_MaxAllowed = 1000000,
+					INP_SplineType = "Default",
+					{ MBTNC_AddButton = "LEFT" },
+					{ MBTNC_AddButton = "CENTER" },
+					{ MBTNC_AddButton = "RIGHT" },
 					MBTNC_ShowBasicButton = true,
 					MBTNC_ShowToolTip = false,
 					MBTNC_ShowName = false,
@@ -455,4 +485,5 @@
 			}
 		}
 	},
+	ActiveTool = "tTextCalculator"
 }

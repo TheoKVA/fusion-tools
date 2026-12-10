@@ -8,20 +8,28 @@
 				UseFrameFormatSettings = Input { Value = 0, },
 				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
 				Wrap = Input { Value = 1, },
-				LayoutRotation = Input { Value = 1, },
-				TransformRotation = Input { Value = 1, },
-				Softness1 = Input { Value = 1, },
+				-- Close the group of inputs that are not used in the UI
+				LayoutRotation = Input { Value = 0, },
+				Background = Input { Value = 0, },
+				TransformRotation = Input { Value = 0, },
+				Softness1 = Input { Value = 0, },
+				Position1 = Input { Value = 0, },
+				ImageNest = Input { Value = 0, },
+				-- Default values
 				StyledText = Input { Value = "Lorem ipsum", },
 				Font = Input { Value = "RTS Neue", },
 				Style = Input { Value = "Regular", },
+				-- Alignements
 				VerticalJustificationNew = Input { Value = 3, },
 				HorizontalJustificationNew = Input { Value = 3, },
 				VerticalTopCenterBottom = Input { Value = 1, },
 				HorizontalLeftCenterRight = Input { Value = -1, },
-				CharacterOffset = Input { Expression = "iif(LayoutType == 1, CharacterAdjustemnt + Point(LayoutWidth/2, -LayoutHeight/2), CharacterAdjustemnt)"},
-				LayoutWidth = Input { Expression = ": Width_px = 250        ; return Width_px/Width" }
+				-- Max width if box
+				LayoutWidth = Input { Expression = ": Width_px = 250        ; return Width_px/Width" },
+				LayoutHeight = Input { Expression = ": Height_px = 500       ; return Height_px/Height" },
+				CharacterOffset = Input { Expression = "CharacterAdjustemnt + TextBoxAdjustemnt + iif(LayoutType == 0, Point(0,0), Point(LayoutWidth/2, -LayoutHeight/2))"},
 			},
-			ViewInfo = OperatorInfo { Pos = { 651.88, -192.706 } },
+			ViewInfo = OperatorInfo { },
 			UserControls = ordered() {
 				TextDataNest = {
 					LINKS_Name = "Other Controls",
@@ -71,6 +79,14 @@
 				},
 				CharacterAdjustemnt = {
 					LINKS_Name = "Character Adjustemnt",
+					LINKID_DataType = "Point",
+					INPID_InputControl = "OffsetControl",
+					INP_DefaultX = 0,
+					INP_DefaultY = 0,
+					ICS_ControlPage = "Transform",
+				},
+				TextBoxAdjustemnt = {
+					LINKS_Name = "Text Box Adjustemnt",
 					LINKID_DataType = "Point",
 					INPID_InputControl = "OffsetControl",
 					INP_DefaultX = 0,
@@ -150,6 +166,18 @@
 							print("new Offset X = ", offset[1] or offset.X)
 							print("new Offset Y = ", offset[2] or offset.Y)
     						tool:SetInput("CharacterAdjustemnt", offset)
+						end
+
+						local VerticalTopCenterBottom = tTextCalculator:GetInput("VerticalTopCenterBottom")
+						if VerticalTopCenterBottom then
+							print("new VerticalTopCenterBottom = ", tTextCalculator:GetInput("VerticalTopCenterBottom"))
+							tool:SetInput("VerticalTopCenterBottom", VerticalTopCenterBottom)
+						end
+
+						local HorizontalLeftCenterRight = tTextCalculator:GetInput("HorizontalLeftCenterRight")
+						if HorizontalLeftCenterRight then
+							print("new HorizontalLeftCenterRight = ", tTextCalculator:GetInput("HorizontalLeftCenterRight"))
+							tool:SetInput("HorizontalLeftCenterRight", HorizontalLeftCenterRight)
 						end
 					]=],
 					ICS_ControlPage = "Text",

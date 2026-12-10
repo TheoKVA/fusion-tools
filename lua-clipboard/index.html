@@ -341,7 +341,7 @@ async function copyFile(fileInfo, card = null){
 
     await navigator.clipboard.writeText(text);
 
-    saveRecentTool(fileInfo.name);
+    // saveRecentTool(fileInfo.name);
     if(card){
         card.classList.add("copied");
         setTimeout(()=>{ card.classList.remove("copied"); },500);
@@ -438,9 +438,7 @@ function toggleFavorite(filename){
 // =====================================================
 
 function getRecentTools(){
-    return JSON.parse(
-        localStorage.getItem("recentTools") || "[]"
-    );
+    return JSON.parse( localStorage.getItem("recentTools") || "[]" );
 }
 
 function saveRecentTool(filename){
@@ -642,24 +640,13 @@ window.addEventListener( "load", async ()=>{ await scan(); } );
 
 function openSpotlight(){
 
-    document
-        .getElementById(
-            "spotlightOverlay"
-        )
-        .style.display = "flex";
-
-    const input =
-        document.getElementById(
-            "spotlightInput"
-        );
-
+    document.getElementById("spotlightOverlay").style.display = "flex";
+    const input = document.getElementById("spotlightInput");
     input.value = "";
 
     updateSpotlight();
 
-    setTimeout(()=>{
-        input.focus();
-    },50);
+    setTimeout(()=>{ input.focus(); },50);
 }
 
 function closeSpotlight(){
@@ -672,97 +659,39 @@ function closeSpotlight(){
 }
 
 function updateSelection(){
-
-    document
-        .querySelectorAll(
-            ".spotlight-item"
-        )
+    document.querySelectorAll(".spotlight-item")
         .forEach(
             (item,index)=>{
-
-                item.classList.toggle(
-                    "selected",
-                    index === spotlightIndex
-                );
-
+                item.classList.toggle("selected", index === spotlightIndex );
             }
         );
 }
 
 function updateSpotlight(){
 
-    const query =
-        document
-        .getElementById(
-            "spotlightInput"
-        )
-        .value
-        .toLowerCase()
-        .trim();
+    const query = document.getElementById("spotlightInput").value.toLowerCase().trim();
 
-    const container =
-        document.getElementById(
-            "spotlightResults"
-        );
-
+    const container = document.getElementById("spotlightResults");
     container.innerHTML = "";
 
     if(query === ""){
-
-        const recent =
-            getRecentTools();
-
-        spotlightResults =
-            recent
-            .map(name =>
-                cachedFiles.find(
-                    f=>f.name===name
-                )
-            )
-            .filter(Boolean);
-
+        const recent = getRecentTools();
+        spotlightResults = recent.map(name => cachedFiles.find( f=>f.name===name ) ).filter(Boolean);
     }
     else{
-
         spotlightResults =
             cachedFiles.filter(file=>{
-
-                const pretty =
-                    displayName(
-                        file.name
-                    );
-
-                const acronym =
-                    getAcronym(
-                        pretty
-                    );
-
+                const pretty = displayName( file.name );
+                const acronym = getAcronym( pretty );
                 return (
-                    pretty
-                    .toLowerCase()
-                    .includes(query)
-
-                    ||
-
-                    file.name
-                    .toLowerCase()
-                    .includes(query)
-
-                    ||
-
-                    acronym
-                    .includes(query)
+                    pretty.toLowerCase().includes(query)
+                    || file.name.toLowerCase().includes(query)
+                    || acronym.includes(query)
                 );
             });
-
         spotlightResults.sort((a,b)=>{
-
-            const aFav =
-                isFavorite(a.name);
-
-            const bFav =
-                isFavorite(b.name);
-
+            const aFav = isFavorite(a.name);
+            const bFav = isFavorite(b.name);
             return bFav - aFav;
         });
     }
@@ -771,32 +700,20 @@ function updateSpotlight(){
 
     spotlightResults.forEach(
         (file,index)=>{
+            const div = document.createElement("div");
 
-            const div =
-                document.createElement("div");
-
-            div.className =
-                "spotlight-item" +
-                (
-                    index===0
-                    ? " selected"
-                    : ""
-                );
-
+            div.className = "spotlight-item" + ( index===0 ? " selected" : "" );
             div.innerHTML = `
                 <div>${displayName(file.name)}</div>
                 <div class="spotlight-sub">
                     ${file.name}
                 </div>
             `;
-
             div.onclick = async ()=>{
-
+                saveRecentTool(file.name);
                 await copyFile(file);
-
                 closeSpotlight();
             };
-
             container.appendChild(div);
         }
     );
@@ -876,6 +793,7 @@ document.addEventListener(
             e.preventDefault();
             const selected = spotlightResults[ spotlightIndex ];
             if(selected){
+                saveRecentTool(selected.name);
                 await copyFile(selected);
                 closeSpotlight();
             }
