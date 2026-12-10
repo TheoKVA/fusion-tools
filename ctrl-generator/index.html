@@ -1480,13 +1480,12 @@
         }
 
         function getInternalLabel(element) {
-            return element.internalLabel ||
-                `Control_${element.id.replaceAll("-", "").slice(0, 8)}`;
+            return element.internalLabel || `Control_${element.id.replaceAll("-", "").slice(0, 8)}`;
         }
 
         function getFusionDisplayName(element, nodeName) {
             if (nodeName === "CTRL_OUT") {
-                return getInternalLabel(element);
+                return  element.type === "textLabel" ? element.text : getInternalLabel(element);
             }
 
             // textLabel stores its displayed text in "text".
